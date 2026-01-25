@@ -7,6 +7,8 @@ import 'package:authy_sim/features/auth/domain/usecases/login_user.dart';
 import 'package:authy_sim/features/auth/domain/usecases/register_user.dart';
 import 'package:authy_sim/features/auth/presentation/login/login_controller.dart';
 import 'package:authy_sim/features/auth/presentation/login/login_state.dart';
+import 'package:authy_sim/features/auth/presentation/register/register_controller.dart';
+import 'package:authy_sim/features/auth/presentation/register/register_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // API
@@ -41,11 +43,8 @@ final loginControllerProvider =
     NotifierProvider<LoginController, LoginState>(LoginController.new);
 
 
-
-/*
 final registerControllerProvider = NotifierProvider<RegisterController, RegisterState>(
   () => RegisterController(),
 );
 
 
-*/

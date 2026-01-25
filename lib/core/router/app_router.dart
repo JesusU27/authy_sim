@@ -2,6 +2,7 @@ import 'package:authy_sim/core/network/app_bootstrap_provider.dart';
 import 'package:authy_sim/core/services/session_provider.dart';
 import 'package:authy_sim/core/services/type_of_user_provider.dart';
 import 'package:authy_sim/features/auth/presentation/login/login_page.dart';
+import 'package:authy_sim/features/auth/presentation/register/register_page.dart';
 import 'package:authy_sim/features/dashboard/presentation/dashboard_page.dart';
 import 'package:authy_sim/shared/ui/bootstrap_error_page.dart';
 import 'package:flutter/material.dart';
@@ -16,14 +17,19 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/login',
 
     redirect: (context, state) {
-      
       final bool logged = authState.asData?.value.logged ?? false;
 
-      if (!logged && state.matchedLocation != '/login') {
+      final loc = state.matchedLocation;
+
+      final publicRoutes = ['/login', '/register', '/', '/splash'];
+
+      // Usuario NO logueado
+      if (!logged && !publicRoutes.contains(loc)) {
         return '/login';
       }
 
-      if (logged && state.matchedLocation == '/login') {
+      // Usuario logueado no debe ver login/register
+      if (logged && (loc == '/login' || loc == '/register')) {
         return '/user/home';
       }
 
@@ -46,7 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/login', builder: (context, state) => LoginPage()),
 
-      //GoRoute(path: '/register', builder: (context, state) => RegisterPage()),
+      GoRoute(path: '/register', builder: (context, state) => RegisterPage()),
       ShellRoute(
         builder: (context, state, child) {
           final title = _getTitleFor(state.matchedLocation);

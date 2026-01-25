@@ -6,8 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class GenderSelector extends ConsumerWidget {
   const GenderSelector({super.key});
 
-  final Color primaryColor = const Color(0xFF5A9DE0);
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final gender = ref.watch(genderNotifierProvider);
@@ -18,7 +16,7 @@ class GenderSelector extends ConsumerWidget {
         Text(
           "Gender",
           style: TextStyle(
-            color: primaryColor,
+            color: Colors.white,
             fontWeight: FontWeight.w600,
             fontSize: 16,
           ),
@@ -48,10 +46,10 @@ class GenderSelector extends ConsumerWidget {
           margin: const EdgeInsets.symmetric(horizontal: 4),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: isSelected ? primaryColor : Colors.white,
+            color: isSelected ?  Color.fromARGB(255, 254, 161, 0) : Color(0xFF01051B),
             borderRadius: isSelected ? BorderRadius.circular(20) : BorderRadius.circular(10),
             border: Border.all(
-              color: primaryColor,
+              color: Colors.white70,
               width: isSelected ? 2 : 1,
             ),
           ),
@@ -59,7 +57,7 @@ class GenderSelector extends ConsumerWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? Colors.white : primaryColor,
+              color: isSelected ? Colors.white70 : Color.fromARGB(255, 254, 161, 0),
               fontWeight: FontWeight.w600,
             ),
           ),
