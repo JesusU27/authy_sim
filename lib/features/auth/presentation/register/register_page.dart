@@ -1,4 +1,5 @@
 import 'package:authy_sim/features/auth/auth.dart';
+import 'package:authy_sim/features/auth/presentation/register/register_state.dart';
 import 'package:authy_sim/features/auth/presentation/ui/gender_notifier_provider.dart';
 import 'package:authy_sim/features/auth/presentation/ui/radio_button_gender.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,14 @@ class RegisterPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(registerControllerProvider);
     final gender = ref.watch(genderNotifierProvider);
+
+    ref.listen(registerControllerProvider, (prev, next) {
+      if (next.error != null && next.error != prev?.error) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(next.error!)));
+      }
+    });
 
     return Scaffold(
       body: Container(
@@ -79,15 +88,9 @@ class RegisterPage extends ConsumerWidget {
 
                 state.isLoading
                     ? const CircularProgressIndicator(color: Colors.white)
-                    : _registerButton(ref, gender),
+                    : _registerButton(ref, gender, state),
 
                 const SizedBox(height: 20),
-
-                if (state.error != null)
-                  Text(
-                    state.error!,
-                    style: const TextStyle(color: Colors.redAccent),
-                  ),
 
                 const SizedBox(height: 30),
 
@@ -106,17 +109,21 @@ class RegisterPage extends ConsumerWidget {
     );
   }
 
-  Widget _registerButton(WidgetRef ref, String? gender) {
+  Widget _registerButton(WidgetRef ref, String? gender, RegisterState state) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16),
           backgroundColor: Colors.orangeAccent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
         ),
-        onPressed: () {
-          ref.read(registerControllerProvider.notifier).register(
+        onPressed: state.isLoading ? null : () {
+          ref
+              .read(registerControllerProvider.notifier)
+              .register(
                 emailCtrl.text,
                 passwordCtrl.text,
                 firstNameCtrl.text,

@@ -11,6 +11,8 @@ class RegisterState {
 
     factory RegisterState.initial() => const RegisterState();
 
+    
+
     RegisterState copyWith({
         bool? isLoading,
         bool? success,

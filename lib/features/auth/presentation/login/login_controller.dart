@@ -34,6 +34,7 @@ class LoginController extends Notifier<LoginState> {
     final session = ref.read(sessionServiceProvider);
 
     await session.logout();
+    
 
     ref.invalidate(userTypeProvider);
     ref.invalidate(sessionServiceProvider);

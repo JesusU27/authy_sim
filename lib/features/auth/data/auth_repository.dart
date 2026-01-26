@@ -29,9 +29,28 @@ class AuthRepository {
   }
 
   Future<AuthTokens> register(String email, String password, String firstName, String lastName, String dateOfBirth, String gender, String phoneNumber) async {
-    final json = await api.register(email, password, firstName, lastName, dateOfBirth, gender, phoneNumber);
-    return AuthTokens.fromJson(json);
-  }
+    final deviceId = await device.getDeviceId();
+    final data = await api.register(
+    email,
+    password,
+    firstName,
+    lastName,
+    dateOfBirth,
+    gender,
+    phoneNumber,
+    deviceId,
+  );
+
+  await session.saveTokens(
+    data['accessToken'],
+    data['refreshToken'],
+    data['userId'],
+    data['typeOfUser'],
+  );
+  
+  return AuthTokens.fromJson(data);
+    
+}
 
   Future<void> logout() async {
     try {
